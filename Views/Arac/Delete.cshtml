@@ -1,0 +1,17 @@
+@model Arac
+@{
+    ViewData["Title"] = "Araç Sil";
+}
+<div class="row justify-content-center fade-in">
+    <div class="col-md-6">
+        <div class="card p-4 text-center">
+            <h3 class="fw-bold text-danger"><i class="bi bi-exclamation-triangle"></i> Silme Onayı</h3>
+            <p>@Model.Marka @Model.Model - @Model.Plaka silinecek. Emin misiniz?</p>
+            <form method="post" asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sil</button>
+                <a asp-action="Index" class="btn btn-secondary">İptal</a>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+@model Arac
+@{
+    ViewData["Title"] = "Araç Düzenle";
+}
+<div class="row justify-content-center fade-in">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h3 class="fw-bold text-warning"><i class="bi bi-pencil"></i> Araç Düzenle</h3>
+            <form method="post">
+                <input type="hidden" asp-for="Id" />
+                <div class="mb-3">
+                    <label class="form-label">Plaka</label>
+                    <input asp-for="Plaka" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Marka</label>
+                    <input asp-for="Marka" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Model</label>
+                    <input asp-for="Model" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Yıl</label>
+                    <input asp-for="Yil" type="number" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Günlük Ücret</label>
+                    <input asp-for="GunlukUcret" type="number" step="0.01" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Kilometre</label>
+                    <input asp-for="Kilometre" type="number" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Son Bakım KM</label>
+                    <input asp-for="SonBakimKm" type="number" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Durum</label>
+                    <select asp-for="Durum" class="form-control">
+                        <option>Mevcut</option>
+                        <option>Kirada</option>
+                        <option>Bakimda</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-warning w-100">Güncelle</button>
+            </form>
+        </div>
+    </div>
+</div>

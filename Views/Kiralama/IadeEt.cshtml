@@ -1,0 +1,21 @@
+@model Kiralama
+@{
+    ViewData["Title"] = "Araç İade";
+}
+<div class="row justify-content-center fade-in">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h3 class="fw-bold text-success"><i class="bi bi-arrow-return-left"></i> Araç İade</h3>
+            <p><strong>Araç:</strong> @Model.Arac?.Marka @Model.Arac?.Model</p>
+            <p><strong>Alış KM:</strong> @Model.AlisKilometre.ToString("N0")</p>
+            <form method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="mb-3">
+                    <label class="form-label">İade Kilometre</label>
+                    <input name="iadeKilometre" type="number" class="form-control" required min="@Model.AlisKilometre" />
+                </div>
+                <button type="submit" class="btn btn-success w-100">İadeyi Tamamla</button>
+            </form>
+        </div>
+    </div>
+</div>

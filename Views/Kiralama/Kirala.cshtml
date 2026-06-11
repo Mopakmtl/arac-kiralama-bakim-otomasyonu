@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Araç Kirala";
+}
+<div class="row justify-content-center fade-in">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h3 class="fw-bold text-primary"><i class="bi bi-car-front"></i> Araç Kirala</h3>
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">Araç</label>
+                    <select name="aracId" class="form-control" required>
+                        <option value="">Seçiniz</option>
+                        @foreach (var a in ViewBag.Araclar)
+                        {
+                            <option value="@a.Id">@a.Marka @a.Model - @a.GunlukUcret.ToString("C")/gün</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Kullanıcı</label>
+                    <select name="kullaniciId" class="form-control" required>
+                        <option value="">Seçiniz</option>
+                        @foreach (var k in ViewBag.Kullanicilar)
+                        {
+                            <option value="@k.Id">@k.AdSoyad</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Alış Tarihi</label>
+                    <input name="alisTarihi" type="date" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">İade Tarihi</label>
+                    <input name="iadeTarihi" type="date" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Kirala</button>
+                <div asp-validation-summary="All" class="text-danger mt-2"></div>
+            </form>
+        </div>
+    </div>
+</div>

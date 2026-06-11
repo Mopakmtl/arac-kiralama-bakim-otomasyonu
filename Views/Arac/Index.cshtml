@@ -1,0 +1,57 @@
+@model List<Arac>
+@{
+    ViewData["Title"] = "Araçlar";
+}
+<div class="fade-in">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary"><i class="bi bi-car-front"></i> Araçlar</h2>
+        <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Yeni Araç</a>
+    </div>
+    <div class="card p-3 mb-4">
+        <form method="get" class="row g-2">
+            <div class="col-auto">
+                <input name="marka" class="form-control" placeholder="Marka" value="@Context.Request.Query["marka"]" />
+            </div>
+            <div class="col-auto">
+                <input name="model" class="form-control" placeholder="Model" value="@Context.Request.Query["model"]" />
+            </div>
+            <div class="col-auto">
+                <select name="durum" class="form-control">
+                    <option value="">Tüm Durumlar</option>
+                    <option value="Mevcut">Mevcut</option>
+                    <option value="Kirada">Kirada</option>
+                    <option value="Bakimda">Bakımda</option>
+                </select>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-primary"><i class="bi bi-search"></i> Filtrele</button>
+            </div>
+        </form>
+    </div>
+    <div class="row g-3">
+        @foreach (var item in Model)
+        {
+            var durumClass = item.Durum == "Mevcut" ? "success" : item.Durum == "Kirada" ? "warning" : "danger";
+            <div class="col-md-4">
+                <div class="card p-3 car-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h5 class="fw-bold">@item.Marka @item.Model</h5>
+                            <p class="mb-1 text-muted">@item.Yil</p>
+                        </div>
+                        <span class="premium-badge"><i class="bi bi-star-fill"></i> Premium</span>
+                    </div>
+                    <p class="mb-1"><strong>Plaka:</strong> @item.Plaka</p>
+                    <p class="mb-1"><strong>KM:</strong> @item.Kilometre.ToString("N0")</p>
+                    <p class="mb-1"><strong>Ücret:</strong> @item.GunlukUcret.ToString("C")/gün</p>
+                    <p class="mb-1"><span class="badge bg-@durumClass p-2">@item.Durum</span></p>
+                    <div class="mt-2">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

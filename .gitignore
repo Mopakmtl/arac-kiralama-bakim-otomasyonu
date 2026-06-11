@@ -1,0 +1,17 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.userprefs
+.vs/
+*.log
+## ASP.NET Core
+appsettings.*.json
+wwwroot/lib/
+## IDE
+.idea/
+*.swp
+*~
+.DS_Store
